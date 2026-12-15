@@ -5,3 +5,10 @@
   roles:
     - role: common
       tags: common
+
+- name: Base de données
+  hosts: db
+  become: true
+  roles:
+    - role: mariadb
+      tags: mariadb

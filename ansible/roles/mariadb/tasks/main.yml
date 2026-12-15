@@ -1,2 +1,45 @@
 ---
-# tasks file for mariadb
+- name: Installer MariaDB et le connecteur Python
+  ansible.builtin.apt:
+    name: "{{ mariadb_packages }}"
+    state: present
+
+- name: Déployer la configuration réseau de MariaDB
+  ansible.builtin.template:
+    src: orion.cnf.j2
+    dest: /etc/mysql/mariadb.conf.d/99-orion.cnf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Redémarrer MariaDB
+
+- name: Démarrer et activer MariaDB
+  ansible.builtin.service:
+    name: mariadb
+    state: started
+    enabled: true
+
+- name: Appliquer les handlers en attente
+  ansible.builtin.meta: flush_handlers
+
+- name: Créer la base de données applicative
+  community.mysql.mysql_db:
+    name: "{{ mariadb_db_name }}"
+    state: present
+    login_unix_socket: "{{ mariadb_socket }}"
+
+- name: Créer l'utilisateur applicatif pour chaque serveur web
+  community.mysql.mysql_user:
+    name: "{{ mariadb_db_user }}"
+    host: "{{ item }}"
+    password: "{{ mariadb_db_password }}"
+    priv: "{{ mariadb_db_name }}.*:ALL"
+    state: present
+    login_unix_socket: "{{ mariadb_socket }}"
+  loop: "{{ mariadb_allowed_hosts }}"
+  no_log: true
+
+- name: Vérifier que MariaDB écoute sur son port
+  ansible.builtin.wait_for:
+    port: "{{ mariadb_port }}"
+    timeout: 30
