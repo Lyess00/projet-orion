@@ -12,3 +12,10 @@
   roles:
     - role: mariadb
       tags: mariadb
+
+- name: Serveurs web
+  hosts: web
+  become: true
+  roles:
+    - role: nginx
+      tags: nginx

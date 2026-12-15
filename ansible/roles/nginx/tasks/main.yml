@@ -1,2 +1,46 @@
 ---
-# tasks file for nginx
+- name: Installer Nginx
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+
+- name: Supprimer le site par défaut
+  ansible.builtin.file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+  notify: Recharger Nginx
+
+- name: Créer le dossier racine du site
+  ansible.builtin.file:
+    path: "{{ nginx_root }}"
+    state: directory
+    owner: www-data
+    group: www-data
+    mode: "0755"
+
+- name: Déployer la configuration du site Orion
+  ansible.builtin.template:
+    src: orion.conf.j2
+    dest: /etc/nginx/sites-available/orion.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Recharger Nginx
+
+- name: Activer le site Orion
+  ansible.builtin.file:
+    src: /etc/nginx/sites-available/orion.conf
+    dest: /etc/nginx/sites-enabled/orion.conf
+    state: link
+  notify: Recharger Nginx
+
+- name: Démarrer et activer Nginx
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true
+
+- name: Vérifier que Nginx écoute sur son port
+  ansible.builtin.wait_for:
+    port: "{{ nginx_port }}"
+    timeout: 30

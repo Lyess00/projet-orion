@@ -1,0 +1,18 @@
+server {
+    listen {{ nginx_port }} default_server;
+    server_name _;
+
+    root {{ nginx_root }};
+    index index.php index.html;
+
+    add_header X-Served-By {{ inventory_hostname }} always;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    location ~ \.php$ {
+        include snippets/fastcgi-php.conf;
+        fastcgi_pass unix:/run/php/php{{ nginx_php_version }}-fpm.sock;
+    }
+}

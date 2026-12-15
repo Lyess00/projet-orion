@@ -1,2 +1,5 @@
 ---
-# handlers file for nginx
+- name: Recharger Nginx
+  ansible.builtin.service:
+    name: nginx
+    state: reloaded
