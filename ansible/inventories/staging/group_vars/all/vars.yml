@@ -1,0 +1,5 @@
+---
+env_name: staging
+db_name: orion
+db_user: orion
+db_password: "{{ vault_db_password }}"

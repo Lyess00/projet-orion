@@ -1,0 +1,6 @@
+---
+common_packages:
+  - curl
+  - vim
+  - ca-certificates
+common_timezone: Europe/Paris

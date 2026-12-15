@@ -1,0 +1,7 @@
+---
+- name: Configuration commune à toutes les machines
+  hosts: all
+  become: true
+  roles:
+    - role: common
+      tags: common
