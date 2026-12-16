@@ -34,14 +34,14 @@
     url: "http://localhost:{{ haproxy_port }}/"
     return_content: true
   loop: "{{ range((groups['web'] | length) * 2) | list }}"
-  register: lb_checks
+  register: haproxy_lb_checks
   retries: 5
   delay: 2
-  until: lb_checks.status == 200
+  until: haproxy_lb_checks.status == 200
 
 - name: Contrôler que tous les serveurs web répondent
   ansible.builtin.assert:
     that:
-      - lb_checks.results | map(attribute='x_served_by') | unique | length == groups['web'] | length
+      - haproxy_lb_checks.results | map(attribute='x_served_by') | unique | length == groups['web'] | length
     fail_msg: "Le load balancer n'a pas réparti les requêtes entre tous les serveurs web"
     success_msg: "Les requêtes sont réparties entre tous les serveurs web"

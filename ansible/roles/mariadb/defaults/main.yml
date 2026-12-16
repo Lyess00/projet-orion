@@ -9,4 +9,3 @@ mariadb_db_user: "{{ db_user }}"
 mariadb_db_password: "{{ db_password }}"
 mariadb_allowed_hosts: "{{ groups['web'] | map('extract', hostvars, 'ansible_host') | list }}"
 mariadb_socket: /run/mysqld/mysqld.sock
-
