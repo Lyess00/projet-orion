@@ -1,38 +1,35 @@
-Role Name
-=========
+# Rôle `app`
 
-A brief description of the role goes here.
+Déploie l'application PHP d'Orion (groupe `web`).
 
-Requirements
-------------
+## Ce que fait le rôle
 
-Any pre-requisites that may not be covered by Ansible itself or the role should be mentioned here. For instance, if the role uses the EC2 module, it may be a good idea to mention in this section that the boto package is required.
+- crée le dossier de configuration `/etc/orion` (droits restreints) ;
+- génère `config.php` avec les paramètres de connexion à la base, **mot de passe masqué dans les logs** (`no_log: true`) ;
+- dépose la page d'accueil `index.php` : elle affiche le serveur, l'environnement et l'état de la connexion à la base ;
+- dépose `health.php`, la page de santé interrogée par HAProxy ;
+- teste l'application avec `uri` (`/health.php` et la page d'accueil) puis `assert`.
 
-Role Variables
---------------
+## Variables (`defaults/main.yml`)
 
-A description of the settable variables for this role should go here, including any variables that are in defaults/main.yml, vars/main.yml, and any variables that can/should be set via parameters to the role. Any variables that are read from other roles and/or the global scope (ie. hostvars, group vars, etc.) should be mentioned here as well.
+| Variable | Rôle |
+|---|---|
+| `app_root` | dossier de l'application (`web_root`) |
+| `app_config_path` | chemin du fichier de configuration |
+| `app_db_host` | adresse de la base (IP du premier hôte du groupe `db`) |
+| `app_db_name`, `app_db_user`, `app_db_password` | accès à la base (viennent de `db_*`) |
+| `app_env` | nom de l'environnement affiché (`env_name`) |
 
-Dependencies
-------------
+## Prérequis
 
-A list of other roles hosted on Galaxy should go here, plus any details in regards to parameters that may need to be set for other roles, or variables that are used from other roles.
+- Rôles `nginx` et `php` appliqués ; base MariaDB prête et accessible depuis le web.
+- Variables `db_*` et `env_name` définies, `db_password` fourni par le Vault.
 
-Example Playbook
-----------------
+## Utilisation
 
-Including an example of how to use your role (for instance, with variables passed in as parameters) is always nice for users too:
+`ansible-playbook site.yml --tags app`
 
-    - hosts: servers
-      roles:
-         - { role: username.rolename, x: 42 }
+## Vérification
 
-License
--------
-
-BSD
-
-Author Information
-------------------
-
-An optional section for the role authors to include contact information, or a website (HTML is not allowed).
+Le rôle vérifie lui-même que `/health.php` répond `OK` et que la page d'accueil indique `connectée`.
+À la main : `curl http://<IP du web>/`.

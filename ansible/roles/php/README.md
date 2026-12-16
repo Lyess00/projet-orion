@@ -1,38 +1,33 @@
-Role Name
-=========
+# Rôle `php`
 
-A brief description of the role goes here.
+Installe PHP-FPM et ses extensions pour exécuter l'application (groupe `web`).
 
-Requirements
-------------
+## Ce que fait le rôle
 
-Any pre-requisites that may not be covered by Ansible itself or the role should be mentioned here. For instance, if the role uses the EC2 module, it may be a good idea to mention in this section that the boto package is required.
+- installe PHP-FPM, la ligne de commande PHP et l'extension MySQL ;
+- dépose un fichier de réglages (`99-orion.ini`) : limite mémoire, fuseau horaire, masquage de la version de PHP ;
+- recharge PHP-FPM **seulement si ce fichier a changé** (handler) ;
+- vérifie que le socket de PHP-FPM existe, c'est ce socket que Nginx utilise.
 
-Role Variables
---------------
+## Variables (`defaults/main.yml`)
 
-A description of the settable variables for this role should go here, including any variables that are in defaults/main.yml, vars/main.yml, and any variables that can/should be set via parameters to the role. Any variables that are read from other roles and/or the global scope (ie. hostvars, group vars, etc.) should be mentioned here as well.
+| Variable | Défaut | Rôle |
+|---|---|---|
+| `php_packages` | `php<version>-fpm`, `-cli`, `-mysql` | paquets installés |
+| `php_service` | `php<version>-fpm` | nom du service |
+| `php_socket` | `/run/php/php<version>-fpm.sock` | socket utilisé par Nginx |
+| `php_memory_limit` | `128M` | mémoire maximale d'un script |
+| `php_expose` | `"Off"` | masque la version de PHP (entre guillemets : sans eux YAML lit `Off` comme un booléen) |
+| `php_timezone` | `Europe/Paris` | fuseau horaire de PHP |
 
-Dependencies
-------------
+## Prérequis
 
-A list of other roles hosted on Galaxy should go here, plus any details in regards to parameters that may need to be set for other roles, or variables that are used from other roles.
+- `php_version` dans `group_vars/all/vars.yml` (`"8.3"` pour Ubuntu 24.04).
 
-Example Playbook
-----------------
+## Utilisation
 
-Including an example of how to use your role (for instance, with variables passed in as parameters) is always nice for users too:
+`ansible-playbook site.yml --tags php`
 
-    - hosts: servers
-      roles:
-         - { role: username.rolename, x: 42 }
+## Vérification
 
-License
--------
-
-BSD
-
-Author Information
-------------------
-
-An optional section for the role authors to include contact information, or a website (HTML is not allowed).
+Sur un web : `php -v` et `systemctl status php8.3-fpm`. Une 2e exécution donne `changed=0`.

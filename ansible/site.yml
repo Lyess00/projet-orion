@@ -1,4 +1,15 @@
 ---
+
+- name: Attendre que toutes les machines soient joignables
+  hosts: all
+  gather_facts: false
+  tags: always
+  tasks:
+    - name: Attendre la connexion SSH
+      ansible.builtin.wait_for_connection:
+        timeout: 120
+
+        
 - name: Configuration commune à toutes les machines
   hosts: all
   become: true

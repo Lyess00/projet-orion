@@ -2,46 +2,46 @@
 PLAY [Configuration commune à toutes les machines] *****************************
 
 TASK [Gathering Facts] *********************************************************
-ok: [staging-web-1]
-ok: [staging-lb]
-ok: [staging-web-2]
 ok: [staging-db]
+ok: [staging-lb]
+ok: [staging-web-1]
+ok: [staging-web-2]
 
 TASK [common : Définir le hostname de la machine] ******************************
-ok: [staging-lb]
-ok: [staging-web-2]
-ok: [staging-web-1]
-ok: [staging-db]
+changed: [staging-web-2]
+changed: [staging-db]
+changed: [staging-lb]
+changed: [staging-web-1]
 
 TASK [common : Empêcher cloud-init de réinitialiser le hostname] ***************
-ok: [staging-web-1]
-ok: [staging-lb]
-ok: [staging-web-2]
-ok: [staging-db]
+changed: [staging-web-2]
+changed: [staging-db]
+changed: [staging-lb]
+changed: [staging-web-1]
 
 TASK [common : Mettre à jour /etc/hosts avec le hostname] **********************
-ok: [staging-lb]
-ok: [staging-web-1]
-ok: [staging-db]
-ok: [staging-web-2]
+changed: [staging-web-1]
+changed: [staging-web-2]
+changed: [staging-lb]
+changed: [staging-db]
 
 TASK [common : Mettre à jour le cache apt] *************************************
-ok: [staging-web-2]
-ok: [staging-lb]
 ok: [staging-web-1]
 ok: [staging-db]
+ok: [staging-web-2]
+ok: [staging-lb]
 
 TASK [common : Installer les paquets de base] **********************************
-ok: [staging-web-1]
 ok: [staging-web-2]
 ok: [staging-lb]
 ok: [staging-db]
+ok: [staging-web-1]
 
 TASK [common : Définir le fuseau horaire] **************************************
-ok: [staging-web-1]
-ok: [staging-lb]
-ok: [staging-web-2]
-ok: [staging-db]
+changed: [staging-web-1]
+changed: [staging-web-2]
+changed: [staging-lb]
+changed: [staging-db]
 
 PLAY [Base de données] *********************************************************
 
@@ -49,23 +49,26 @@ TASK [Gathering Facts] *********************************************************
 ok: [staging-db]
 
 TASK [mariadb : Installer MariaDB et le connecteur Python] *********************
-ok: [staging-db]
+changed: [staging-db]
 
 TASK [mariadb : Déployer la configuration réseau de MariaDB] *******************
-ok: [staging-db]
+changed: [staging-db]
 
 TASK [mariadb : Démarrer et activer MariaDB] ***********************************
 ok: [staging-db]
 
 TASK [mariadb : Appliquer les handlers en attente] *****************************
 
+RUNNING HANDLER [mariadb : Redémarrer MariaDB] *********************************
+changed: [staging-db]
+
 TASK [mariadb : Créer la base de données applicative] **************************
-ok: [staging-db]
+changed: [staging-db]
 
 TASK [mariadb : Créer l'utilisateur applicatif pour chaque serveur web] ********
-ok: [staging-db] => (item=None)
-ok: [staging-db] => (item=None)
-ok: [staging-db]
+changed: [staging-db] => (item=None)
+changed: [staging-db] => (item=None)
+changed: [staging-db]
 
 TASK [mariadb : Vérifier que MariaDB écoute sur son port] **********************
 ok: [staging-db]
@@ -77,24 +80,24 @@ ok: [staging-web-1]
 ok: [staging-web-2]
 
 TASK [nginx : Installer Nginx] *************************************************
-ok: [staging-web-2]
-ok: [staging-web-1]
+changed: [staging-web-1]
+changed: [staging-web-2]
 
 TASK [nginx : Supprimer le site par défaut] ************************************
-ok: [staging-web-1]
-ok: [staging-web-2]
+changed: [staging-web-2]
+changed: [staging-web-1]
 
 TASK [nginx : Créer le dossier racine du site] *********************************
-ok: [staging-web-2]
-ok: [staging-web-1]
+changed: [staging-web-1]
+changed: [staging-web-2]
 
 TASK [nginx : Déployer la configuration du site Orion] *************************
-ok: [staging-web-1]
-ok: [staging-web-2]
+changed: [staging-web-1]
+changed: [staging-web-2]
 
 TASK [nginx : Activer le site Orion] *******************************************
-ok: [staging-web-1]
-ok: [staging-web-2]
+changed: [staging-web-1]
+changed: [staging-web-2]
 
 TASK [nginx : Démarrer et activer Nginx] ***************************************
 ok: [staging-web-1]
@@ -105,12 +108,12 @@ ok: [staging-web-2]
 ok: [staging-web-1]
 
 TASK [php : Installer PHP-FPM, la CLI et l'extension MySQL] ********************
-ok: [staging-web-1]
-ok: [staging-web-2]
+changed: [staging-web-2]
+changed: [staging-web-1]
 
 TASK [php : Déployer la configuration PHP d'Orion] *****************************
-ok: [staging-web-1]
-ok: [staging-web-2]
+changed: [staging-web-1]
+changed: [staging-web-2]
 
 TASK [php : Démarrer et activer PHP-FPM] ***************************************
 ok: [staging-web-1]
@@ -121,75 +124,38 @@ ok: [staging-web-1]
 ok: [staging-web-2]
 
 TASK [app : Créer le dossier de configuration de l'application] ****************
-ok: [staging-web-1]
-ok: [staging-web-2]
+changed: [staging-web-1]
+changed: [staging-web-2]
 
 TASK [app : Déployer la configuration de l'application] ************************
-ok: [staging-web-2]
-ok: [staging-web-1]
+changed: [staging-web-1]
+changed: [staging-web-2]
 
 TASK [app : Déployer la page d'accueil] ****************************************
-ok: [staging-web-1]
-ok: [staging-web-2]
+changed: [staging-web-2]
+changed: [staging-web-1]
 
 TASK [app : Déployer la page de santé] *****************************************
-ok: [staging-web-1]
-ok: [staging-web-2]
+changed: [staging-web-1]
+changed: [staging-web-2]
 
 TASK [app : Vérifier la page de santé] *****************************************
-ok: [staging-web-1]
-ok: [staging-web-2]
-
-TASK [app : Vérifier la page d'accueil et la connexion à la base] **************
-ok: [staging-web-1]
-ok: [staging-web-2]
-
-TASK [app : Contrôler le contenu des pages] ************************************
-ok: [staging-web-1] => {
-    "changed": false,
-    "msg": "Application et base de données opérationnelles"
-}
-ok: [staging-web-2] => {
-    "changed": false,
-    "msg": "Application et base de données opérationnelles"
-}
-
-PLAY [Load balancer] ***********************************************************
-
-TASK [Gathering Facts] *********************************************************
-ok: [staging-lb]
-
-TASK [haproxy : Installer HAProxy] *********************************************
-ok: [staging-lb]
-
-TASK [haproxy : Déployer la configuration de HAProxy] **************************
-ok: [staging-lb]
-
-TASK [haproxy : Démarrer et activer HAProxy] ***********************************
-ok: [staging-lb]
-
-TASK [haproxy : Appliquer les changements en attente] **************************
-
-TASK [haproxy : Vérifier que HAProxy écoute sur son port] **********************
-ok: [staging-lb]
-
-TASK [haproxy : Envoyer plusieurs requêtes à travers le load balancer] *********
-ok: [staging-lb] => (item=0)
-ok: [staging-lb] => (item=1)
-ok: [staging-lb] => (item=2)
-ok: [staging-lb] => (item=3)
-ok: [staging-lb] => (item=4)
-ok: [staging-lb] => (item=5)
-
-TASK [haproxy : Contrôler que tous les serveurs web répondent] *****************
-ok: [staging-lb] => {
-    "changed": false,
-    "msg": "Les requêtes sont réparties entre tous les serveurs web"
-}
+FAILED - RETRYING: [staging-web-2]: Vérifier la page de santé (5 retries left).
+FAILED - RETRYING: [staging-web-1]: Vérifier la page de santé (5 retries left).
+FAILED - RETRYING: [staging-web-2]: Vérifier la page de santé (4 retries left).
+FAILED - RETRYING: [staging-web-1]: Vérifier la page de santé (4 retries left).
+FAILED - RETRYING: [staging-web-2]: Vérifier la page de santé (3 retries left).
+FAILED - RETRYING: [staging-web-1]: Vérifier la page de santé (3 retries left).
+FAILED - RETRYING: [staging-web-2]: Vérifier la page de santé (2 retries left).
+FAILED - RETRYING: [staging-web-1]: Vérifier la page de santé (2 retries left).
+FAILED - RETRYING: [staging-web-2]: Vérifier la page de santé (1 retries left).
+FAILED - RETRYING: [staging-web-1]: Vérifier la page de santé (1 retries left).
+fatal: [staging-web-2]: FAILED! => {"attempts": 5, "changed": false, "connection": "close", "content": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.24.0 (Ubuntu)</center>\r\n</body>\r\n</html>\r\n", "content_length": "162", "content_type": "text/html", "date": "Wed, 16 Dec 2026 02:21:47 GMT", "elapsed": 0, "msg": "Status code was 404 and not [200]: HTTP Error 404: Not Found", "redirected": false, "server": "nginx/1.24.0 (Ubuntu)", "status": 404, "url": "http://localhost/health.php"}
+fatal: [staging-web-1]: FAILED! => {"attempts": 5, "changed": false, "connection": "close", "content": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.24.0 (Ubuntu)</center>\r\n</body>\r\n</html>\r\n", "content_length": "162", "content_type": "text/html", "date": "Wed, 16 Dec 2026 02:21:49 GMT", "elapsed": 0, "msg": "Status code was 404 and not [200]: HTTP Error 404: Not Found", "redirected": false, "server": "nginx/1.24.0 (Ubuntu)", "status": 404, "url": "http://localhost/health.php"}
 
 PLAY RECAP *********************************************************************
-staging-db                 : ok=14   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
-staging-lb                 : ok=14   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
-staging-web-1              : ok=26   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
-staging-web-2              : ok=26   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+staging-db                 : ok=15   changed=9    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+staging-lb                 : ok=7    changed=4    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+staging-web-1              : ok=23   changed=15   unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+staging-web-2              : ok=23   changed=15   unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
 

@@ -1,38 +1,32 @@
-Role Name
-=========
+# Rôle `common`
 
-A brief description of the role goes here.
+Préparation de base appliquée à **toutes** les machines (lb, web, db).
 
-Requirements
-------------
+## Ce que fait le rôle
 
-Any pre-requisites that may not be covered by Ansible itself or the role should be mentioned here. For instance, if the role uses the EC2 module, it may be a good idea to mention in this section that the boto package is required.
+- fixe le nom d'hôte de la machine sur son nom d'inventaire (`staging-web-1`, …) et empêche cloud-init de le remettre à `orion-template` ;
+- ajoute ce nom dans `/etc/hosts` ;
+- met à jour le cache des paquets ;
+- installe les paquets de base ;
+- règle le fuseau horaire.
 
-Role Variables
---------------
+## Variables (`defaults/main.yml`)
 
-A description of the settable variables for this role should go here, including any variables that are in defaults/main.yml, vars/main.yml, and any variables that can/should be set via parameters to the role. Any variables that are read from other roles and/or the global scope (ie. hostvars, group vars, etc.) should be mentioned here as well.
+| Variable | Défaut | Rôle |
+|---|---|---|
+| `common_packages` | `curl`, `vim`, `ca-certificates` | paquets installés sur toutes les machines |
+| `common_timezone` | `Europe/Paris` | fuseau horaire |
 
-Dependencies
-------------
+## Prérequis
 
-A list of other roles hosted on Galaxy should go here, plus any details in regards to parameters that may need to be set for other roles, or variables that are used from other roles.
+- Ubuntu 24.04, accès SSH et `become: true`.
+- Collection `community.general` (module `timezone`).
 
-Example Playbook
-----------------
+## Utilisation
 
-Including an example of how to use your role (for instance, with variables passed in as parameters) is always nice for users too:
+`ansible-playbook site.yml --tags common`
 
-    - hosts: servers
-      roles:
-         - { role: username.rolename, x: 42 }
+## Vérification
 
-License
--------
-
-BSD
-
-Author Information
-------------------
-
-An optional section for the role authors to include contact information, or a website (HTML is not allowed).
+Le rôle est idempotent : une 2e exécution affiche `changed=0`.
+Contrôle manuel : `ansible all -m ansible.builtin.command -a hostname`.

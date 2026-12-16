@@ -1,0 +1,263 @@
+
+PLAY [Attendre que toutes les machines soient joignables] **********************
+
+TASK [Attendre la connexion SSH] ***********************************************
+ok: [production-web-3]
+ok: [production-web-1]
+ok: [production-db]
+ok: [production-web-2]
+ok: [production-lb]
+
+PLAY [Configuration commune à toutes les machines] *****************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [production-web-1]
+ok: [production-web-2]
+ok: [production-web-3]
+ok: [production-lb]
+ok: [production-db]
+
+TASK [common : Définir le hostname de la machine] ******************************
+ok: [production-web-1]
+ok: [production-web-3]
+ok: [production-lb]
+ok: [production-web-2]
+changed: [production-db]
+
+TASK [common : Empêcher cloud-init de réinitialiser le hostname] ***************
+ok: [production-web-1]
+changed: [production-db]
+ok: [production-web-3]
+ok: [production-web-2]
+ok: [production-lb]
+
+TASK [common : Mettre à jour /etc/hosts avec le hostname] **********************
+ok: [production-web-1]
+ok: [production-lb]
+ok: [production-web-3]
+ok: [production-web-2]
+changed: [production-db]
+
+TASK [common : Mettre à jour le cache apt] *************************************
+ok: [production-web-1]
+ok: [production-web-3]
+ok: [production-web-2]
+ok: [production-lb]
+ok: [production-db]
+
+TASK [common : Installer les paquets de base] **********************************
+ok: [production-web-3]
+ok: [production-web-1]
+ok: [production-lb]
+ok: [production-web-2]
+ok: [production-db]
+
+TASK [common : Définir le fuseau horaire] **************************************
+ok: [production-web-3]
+ok: [production-web-1]
+ok: [production-lb]
+ok: [production-web-2]
+changed: [production-db]
+
+PLAY [Base de données] *********************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [production-db]
+
+TASK [mariadb : Installer MariaDB et le connecteur Python] *********************
+changed: [production-db]
+
+TASK [mariadb : Déployer la configuration réseau de MariaDB] *******************
+changed: [production-db]
+
+TASK [mariadb : Démarrer et activer MariaDB] ***********************************
+ok: [production-db]
+
+TASK [mariadb : Appliquer les handlers en attente] *****************************
+
+RUNNING HANDLER [mariadb : Redémarrer MariaDB] *********************************
+changed: [production-db]
+
+TASK [mariadb : Créer la base de données applicative] **************************
+changed: [production-db]
+
+TASK [mariadb : Créer l'utilisateur applicatif pour chaque serveur web] ********
+changed: [production-db] => (item=None)
+changed: [production-db] => (item=None)
+changed: [production-db] => (item=None)
+changed: [production-db]
+
+TASK [mariadb : Vérifier que MariaDB écoute sur son port] **********************
+ok: [production-db]
+
+PLAY [Serveurs web] ************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [production-web-1]
+ok: [production-web-3]
+ok: [production-web-2]
+
+TASK [nginx : Installer Nginx] *************************************************
+ok: [production-web-1]
+ok: [production-web-3]
+ok: [production-web-2]
+
+TASK [nginx : Supprimer le site par défaut] ************************************
+ok: [production-web-1]
+ok: [production-web-3]
+ok: [production-web-2]
+
+TASK [nginx : Créer le dossier racine du site] *********************************
+ok: [production-web-1]
+ok: [production-web-2]
+ok: [production-web-3]
+
+TASK [nginx : Déployer la configuration du site Orion] *************************
+changed: [production-web-1]
+changed: [production-web-3]
+changed: [production-web-2]
+
+TASK [nginx : Activer le site Orion] *******************************************
+changed: [production-web-1]
+changed: [production-web-3]
+changed: [production-web-2]
+
+TASK [nginx : Démarrer et activer Nginx] ***************************************
+ok: [production-web-1]
+ok: [production-web-3]
+ok: [production-web-2]
+
+TASK [nginx : Appliquer les changements en attente] ****************************
+
+TASK [nginx : Appliquer les changements en attente] ****************************
+
+TASK [nginx : Appliquer les changements en attente] ****************************
+
+RUNNING HANDLER [nginx : Recharger Nginx] **************************************
+changed: [production-web-3]
+changed: [production-web-1]
+changed: [production-web-2]
+
+TASK [nginx : Vérifier que Nginx écoute sur son port] **************************
+ok: [production-web-1]
+ok: [production-web-3]
+ok: [production-web-2]
+
+TASK [php : Installer PHP-FPM, la CLI et l'extension MySQL] ********************
+changed: [production-web-1]
+changed: [production-web-3]
+changed: [production-web-2]
+
+TASK [php : Déployer la configuration PHP d'Orion] *****************************
+changed: [production-web-3]
+changed: [production-web-2]
+changed: [production-web-1]
+
+TASK [php : Démarrer et activer PHP-FPM] ***************************************
+ok: [production-web-1]
+ok: [production-web-2]
+ok: [production-web-3]
+
+TASK [php : Appliquer les changements en attente] ******************************
+
+TASK [php : Appliquer les changements en attente] ******************************
+
+TASK [php : Appliquer les changements en attente] ******************************
+
+RUNNING HANDLER [php : Recharger PHP-FPM] **************************************
+changed: [production-web-1]
+changed: [production-web-3]
+changed: [production-web-2]
+
+TASK [php : Vérifier que le socket PHP-FPM existe] *****************************
+ok: [production-web-1]
+ok: [production-web-2]
+ok: [production-web-3]
+
+TASK [app : Créer le dossier de configuration de l'application] ****************
+changed: [production-web-1]
+changed: [production-web-2]
+changed: [production-web-3]
+
+TASK [app : Déployer la configuration de l'application] ************************
+changed: [production-web-1]
+changed: [production-web-2]
+changed: [production-web-3]
+
+TASK [app : Déployer la page d'accueil] ****************************************
+changed: [production-web-1]
+changed: [production-web-2]
+changed: [production-web-3]
+
+TASK [app : Déployer la page de santé] *****************************************
+changed: [production-web-1]
+changed: [production-web-3]
+changed: [production-web-2]
+
+TASK [app : Vérifier la page de santé] *****************************************
+ok: [production-web-1]
+ok: [production-web-3]
+ok: [production-web-2]
+
+TASK [app : Vérifier la page d'accueil et la connexion à la base] **************
+ok: [production-web-1]
+ok: [production-web-3]
+ok: [production-web-2]
+
+TASK [app : Contrôler le contenu des pages] ************************************
+ok: [production-web-1] => {
+    "changed": false,
+    "msg": "Application et base de données opérationnelles"
+}
+ok: [production-web-2] => {
+    "changed": false,
+    "msg": "Application et base de données opérationnelles"
+}
+ok: [production-web-3] => {
+    "changed": false,
+    "msg": "Application et base de données opérationnelles"
+}
+
+PLAY [Load balancer] ***********************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [production-lb]
+
+TASK [haproxy : Installer HAProxy] *********************************************
+changed: [production-lb]
+
+TASK [haproxy : Déployer la configuration de HAProxy] **************************
+changed: [production-lb]
+
+TASK [haproxy : Démarrer et activer HAProxy] ***********************************
+ok: [production-lb]
+
+TASK [haproxy : Appliquer les changements en attente] **************************
+
+RUNNING HANDLER [haproxy : Recharger HAProxy] **********************************
+changed: [production-lb]
+
+TASK [haproxy : Vérifier que HAProxy écoute sur son port] **********************
+ok: [production-lb]
+
+TASK [haproxy : Envoyer plusieurs requêtes à travers le load balancer] *********
+ok: [production-lb] => (item=0)
+ok: [production-lb] => (item=1)
+ok: [production-lb] => (item=2)
+ok: [production-lb] => (item=3)
+ok: [production-lb] => (item=4)
+ok: [production-lb] => (item=5)
+
+TASK [haproxy : Contrôler que tous les serveurs web répondent] *****************
+ok: [production-lb] => {
+    "changed": false,
+    "msg": "Les requêtes sont réparties entre tous les serveurs web"
+}
+
+PLAY RECAP *********************************************************************
+production-db              : ok=16   changed=9    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+production-lb              : ok=16   changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+production-web-1           : ok=29   changed=10   unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+production-web-2           : ok=29   changed=10   unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+production-web-3           : ok=29   changed=10   unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

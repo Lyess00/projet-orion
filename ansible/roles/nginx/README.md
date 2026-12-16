@@ -1,38 +1,34 @@
-Role Name
-=========
+# Rôle `nginx`
 
-A brief description of the role goes here.
+Installe Nginx et le configure pour servir une application PHP (groupe `web`).
 
-Requirements
-------------
+## Ce que fait le rôle
 
-Any pre-requisites that may not be covered by Ansible itself or the role should be mentioned here. For instance, if the role uses the EC2 module, it may be a good idea to mention in this section that the boto package is required.
+- installe Nginx et supprime le site par défaut ;
+- crée le dossier racine du site ;
+- déploie le site `orion.conf` (modèle Jinja) qui envoie les pages `.php` à PHP-FPM ;
+- ajoute un en-tête `X-Served-By` qui indique le serveur ayant répondu (utile pour vérifier la répartition de charge) ;
+- recharge Nginx **seulement si la configuration a changé** (handler) ;
+- vérifie que le port est ouvert.
 
-Role Variables
---------------
+## Variables (`defaults/main.yml`)
 
-A description of the settable variables for this role should go here, including any variables that are in defaults/main.yml, vars/main.yml, and any variables that can/should be set via parameters to the role. Any variables that are read from other roles and/or the global scope (ie. hostvars, group vars, etc.) should be mentioned here as well.
+| Variable | Défaut | Rôle |
+|---|---|---|
+| `nginx_port` | `80` | port d'écoute |
+| `nginx_root` | `{{ web_root }}` | dossier du site |
+| `nginx_php_version` | `{{ php_version }}` | version de PHP-FPM utilisée |
 
-Dependencies
-------------
+## Prérequis
 
-A list of other roles hosted on Galaxy should go here, plus any details in regards to parameters that may need to be set for other roles, or variables that are used from other roles.
+- `web_root` et `php_version` dans `group_vars/all/vars.yml`.
+- Le rôle `php` doit être appliqué (socket PHP-FPM).
 
-Example Playbook
-----------------
+## Utilisation
 
-Including an example of how to use your role (for instance, with variables passed in as parameters) is always nice for users too:
+`ansible-playbook site.yml --tags nginx`
 
-    - hosts: servers
-      roles:
-         - { role: username.rolename, x: 42 }
+## Vérification
 
-License
--------
-
-BSD
-
-Author Information
-------------------
-
-An optional section for the role authors to include contact information, or a website (HTML is not allowed).
+`curl -I http://<IP du web>/` : l'en-tête `X-Served-By` affiche le nom de la machine.
+Avant le déploiement de l'application, un dossier vide donne `403` ; une fois l'application déployée, `200`.

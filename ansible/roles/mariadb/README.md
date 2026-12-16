@@ -1,38 +1,36 @@
-Role Name
-=========
+# Rôle `mariadb`
 
-A brief description of the role goes here.
+Installe et configure la base de données de l'application (groupe `db`).
 
-Requirements
-------------
+## Ce que fait le rôle
 
-Any pre-requisites that may not be covered by Ansible itself or the role should be mentioned here. For instance, if the role uses the EC2 module, it may be a good idea to mention in this section that the boto package is required.
+- installe MariaDB et le connecteur Python nécessaire à Ansible ;
+- dépose un fichier de configuration (`/etc/mysql/mariadb.conf.d/99-orion.cnf`) ;
+- redémarre MariaDB **uniquement si cette configuration a changé** (handler) ;
+- crée la base de l'application ;
+- crée l'utilisateur de l'application, **un par serveur web** (adresses lues dans l'inventaire), avec tous les droits sur cette base seulement ;
+- vérifie que le port est ouvert.
 
-Role Variables
---------------
+## Variables (`defaults/main.yml`)
 
-A description of the settable variables for this role should go here, including any variables that are in defaults/main.yml, vars/main.yml, and any variables that can/should be set via parameters to the role. Any variables that are read from other roles and/or the global scope (ie. hostvars, group vars, etc.) should be mentioned here as well.
+| Variable | Rôle |
+|---|---|
+| `mariadb_packages` | paquets installés |
+| `mariadb_allowed_hosts` | adresses autorisées à se connecter : les IP du groupe `web` |
+| `mariadb_db_name` | nom de la base (vient de `db_name`) |
 
-Dependencies
-------------
+Autres réglages : adresse d'écoute, port, utilisateur et mot de passe (de `db_user` et `db_password`).
 
-A list of other roles hosted on Galaxy should go here, plus any details in regards to parameters that may need to be set for other roles, or variables that are used from other roles.
+## Prérequis
 
-Example Playbook
-----------------
+- Variables d'environnement : `db_name`, `db_user`, `db_password` (`group_vars/all/vars.yml`).
+- `db_password` vient du Vault (`vault_db_password`) ; les tâches concernées utilisent `no_log: true`.
+- Collection `community.mysql`.
 
-Including an example of how to use your role (for instance, with variables passed in as parameters) is always nice for users too:
+## Utilisation
 
-    - hosts: servers
-      roles:
-         - { role: username.rolename, x: 42 }
+`ansible-playbook site.yml --tags mariadb`
 
-License
--------
+## Vérification
 
-BSD
-
-Author Information
-------------------
-
-An optional section for the role authors to include contact information, or a website (HTML is not allowed).
+La tâche finale attend que le port soit ouvert. Une 2e exécution donne `changed=0`.

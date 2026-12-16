@@ -19,6 +19,9 @@
     state: started
     enabled: true
 
+- name: Appliquer les changements en attente
+  ansible.builtin.meta: flush_handlers
+
 - name: Vérifier que le socket PHP-FPM existe
   ansible.builtin.wait_for:
     path: "{{ php_socket }}"

@@ -1,0 +1,68 @@
+﻿**********************
+Début de la transcription Windows PowerShell
+Heure de début : 20261216033441
+Nom d'utilisateur : DESKTOP-UV4BL79\hedi_
+Utilisateur runAs :  DESKTOP-UV4BL79\hedi_
+Nom de la configuration : 
+Ordinateur : DESKTOP-UV4BL79 (Microsoft Windows NT 10.0.26200.0)
+Application hôte : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Users\hedi_\AppData\Local\Programs\Microsoft VS Code\c1c08d4bc3\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+ID de processus : 31676
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcription démarrée, le fichier de sortie est ..\docs\terraform-production-cycle.txt
+]633;D;0]633;A]633;P;Cwd=D:\x5corion\x5cprojet-orion\x5cterraform;80b11a63-5450-4184-9e70-b578f9972328PS D:\orion\projet-orion\terraform> ]633;B
+PS>terraform plan "-var-file=production.tfvars"
+
+]633;D;0]633;A]633;P;Cwd=D:\x5corion\x5cprojet-orion\x5cterraform;80b11a63-5450-4184-9e70-b578f9972328PS D:\orion\projet-orion\terraform> ]633;B
+PS>terraform apply -parallelism=2 "-var-file=production.tfvars"
+data.external.web_ip[0]: Read complete after 1s [id=-]
+data.external.web_ip[1]: Reading...
+data.external.web_ip[2]: Read complete after 1s [id=-]
+data.external.web_ip[1]: Still reading... [00m10s elapsed]
+data.external.web_ip[1]: Still reading... [00m20s elapsed]
+data.external.web_ip[1]: Still reading... [00m30s elapsed]
+data.external.web_ip[1]: Still reading... [00m40s elapsed]
+data.external.web_ip[1]: Still reading... [00m50s elapsed]
+data.external.web_ip[1]: Still reading... [01m00s elapsed]
+data.external.web_ip[1]: Still reading... [01m10s elapsed]
+data.external.web_ip[1]: Still reading... [01m20s elapsed]
+data.external.web_ip[1]: Read complete after 1m23s [id=-]
+local_file.inventory: Creating...
+local_file.inventory: Creation complete after 0s [id=8020789f4a7205a540748773e9158c002ec5ab14]
+
+Apply complete! Resources: 6 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+db_ip = "192.168.52.213"
+lb_ip = "192.168.52.214"
+web_ips = [
+  "192.168.52.215",
+  "192.168.52.217",
+  "192.168.52.216",
+]
+]633;D;0]633;A]633;P;Cwd=D:\x5corion\x5cprojet-orion\x5cterraform;80b11a63-5450-4184-9e70-b578f9972328PS D:\orion\projet-orion\terraform> ]633;B
+PS>cd ..
+]633;D;0]633;A]633;P;Cwd=D:\x5corion\x5cprojet-orion;80b11a63-5450-4184-9e70-b578f9972328PS D:\orion\projet-orion> ]633;B
+PS>git add .
+ouches it
+warning: in the working copy of 'ansible/site.yml', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'terraform/main.tf', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'terraform/outputs.tf', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'terraform/production.tfvars', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'terraform/scripts/get-vm-ip.py', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'terraform/staging.tfvars', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'terraform/templates/inventory.tpl', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'terraform/variables.tf', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'terraform/versions.tf', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'ansible/inventories/production/group_vars/all/vars.yaml', CRLF will be replaced by LF the next
+ time Git touches it
+warning: in the working copy of 'docs/terraform-production-cycle.txt', CRLF will be replaced by LF the next time Git touches it
+]633;D;0]633;A]633;P;Cwd=D:\x5corion\x5cprojet-orion;80b11a63-5450-4184-9e70-b578f9972328PS D:\orion\projet-orion> ]633;B

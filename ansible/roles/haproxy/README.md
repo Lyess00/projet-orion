@@ -1,38 +1,35 @@
-Role Name
-=========
+# Rôle `haproxy`
 
-A brief description of the role goes here.
+Installe HAProxy, le load balancer qui est le point d'entrée de l'infrastructure (groupe `lb`).
 
-Requirements
-------------
+## Ce que fait le rôle
 
-Any pre-requisites that may not be covered by Ansible itself or the role should be mentioned here. For instance, if the role uses the EC2 module, it may be a good idea to mention in this section that the boto package is required.
+- installe HAProxy ;
+- génère `haproxy.cfg` : **une ligne `server` par machine du groupe `web`** (adresses lues dans l'inventaire) ;
+- teste la configuration avant de l'installer (`validate: haproxy -c -f %s`) : une configuration invalide n'est jamais déployée ;
+- recharge HAProxy sans coupure si la configuration a changé (handler) ;
+- active la vérification de santé : HAProxy interroge `/health.php` et retire un web qui ne répond plus ;
+- expose une page de statistiques ;
+- envoie des requêtes de test (2 par serveur web) et vérifie que **tous** les web ont répondu.
 
-Role Variables
---------------
+## Variables (`defaults/main.yml`)
 
-A description of the settable variables for this role should go here, including any variables that are in defaults/main.yml, vars/main.yml, and any variables that can/should be set via parameters to the role. Any variables that are read from other roles and/or the global scope (ie. hostvars, group vars, etc.) should be mentioned here as well.
+| Variable | Défaut | Rôle |
+|---|---|---|
+| `haproxy_port` | `80` | port d'écoute pour les visiteurs |
+| `haproxy_backend_port` | `80` | port des serveurs web (doit être égal à `nginx_port`) |
+| `haproxy_stats_port` | `8404` | port de la page de statistiques |
+| `haproxy_balance` | `roundrobin` | algorithme de répartition (chacun son tour) |
 
-Dependencies
-------------
+## Prérequis
 
-A list of other roles hosted on Galaxy should go here, plus any details in regards to parameters that may need to be set for other roles, or variables that are used from other roles.
+- Groupe `web` non vide dans l'inventaire ; applications déployées (page `/health.php`).
 
-Example Playbook
-----------------
+## Utilisation
 
-Including an example of how to use your role (for instance, with variables passed in as parameters) is always nice for users too:
+`ansible-playbook site.yml --tags haproxy`
 
-    - hosts: servers
-      roles:
-         - { role: username.rolename, x: 42 }
+## Vérification
 
-License
--------
-
-BSD
-
-Author Information
-------------------
-
-An optional section for the role authors to include contact information, or a website (HTML is not allowed).
+- `curl http://<IP du lb>/` plusieurs fois : le serveur affiché change.
+- Page de statistiques : `http://<IP du lb>:8404/stats` (sans authentification, adaptée à un laboratoire).

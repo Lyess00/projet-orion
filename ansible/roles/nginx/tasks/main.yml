@@ -40,6 +40,9 @@
     state: started
     enabled: true
 
+- name: Appliquer les changements en attente
+  ansible.builtin.meta: flush_handlers
+
 - name: Vérifier que Nginx écoute sur son port
   ansible.builtin.wait_for:
     port: "{{ nginx_port }}"
