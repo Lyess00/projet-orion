@@ -1,2 +1,5 @@
 ---
-# defaults file for haproxy
+haproxy_port: "{{ web_port }}"
+haproxy_backend_port: 80
+haproxy_stats_port: 8404
+haproxy_balance: roundrobin

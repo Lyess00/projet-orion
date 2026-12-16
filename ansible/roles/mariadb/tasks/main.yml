@@ -43,3 +43,4 @@
   ansible.builtin.wait_for:
     port: "{{ mariadb_port }}"
     timeout: 30
+  retries: 3

@@ -6,7 +6,7 @@ locals {
     password = var.vmws_password
     endpoint = var.vmws_endpoint
   }
-  ip_script = ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${path.module}/scripts/get-vm-ip.ps1"]
+    ip_script = ["python", "${path.module}/scripts/get-vm-ip.py"]
 }
 
 resource "vmworkstation_vm" "lb" {

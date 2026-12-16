@@ -5,3 +5,4 @@ db_user: orion
 db_password: "{{ vault_db_password }}"
 web_root: /var/www/orion
 php_version: "8.3"
+web_port: 80

@@ -1,0 +1,195 @@
+
+PLAY [Configuration commune à toutes les machines] *****************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [staging-web-2]
+ok: [staging-web-1]
+ok: [staging-lb]
+ok: [staging-db]
+
+TASK [common : Définir le hostname de la machine] ******************************
+ok: [staging-web-1]
+ok: [staging-web-2]
+ok: [staging-lb]
+ok: [staging-db]
+
+TASK [common : Empêcher cloud-init de réinitialiser le hostname] ***************
+ok: [staging-web-1]
+ok: [staging-lb]
+ok: [staging-web-2]
+ok: [staging-db]
+
+TASK [common : Mettre à jour /etc/hosts avec le hostname] **********************
+ok: [staging-web-1]
+ok: [staging-web-2]
+ok: [staging-db]
+ok: [staging-lb]
+
+TASK [common : Mettre à jour le cache apt] *************************************
+ok: [staging-lb]
+ok: [staging-web-1]
+ok: [staging-web-2]
+ok: [staging-db]
+
+TASK [common : Installer les paquets de base] **********************************
+ok: [staging-web-1]
+ok: [staging-web-2]
+ok: [staging-lb]
+ok: [staging-db]
+
+TASK [common : Définir le fuseau horaire] **************************************
+ok: [staging-db]
+ok: [staging-web-2]
+ok: [staging-lb]
+ok: [staging-web-1]
+
+PLAY [Base de données] *********************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [staging-db]
+
+TASK [mariadb : Installer MariaDB et le connecteur Python] *********************
+ok: [staging-db]
+
+TASK [mariadb : Déployer la configuration réseau de MariaDB] *******************
+ok: [staging-db]
+
+TASK [mariadb : Démarrer et activer MariaDB] ***********************************
+ok: [staging-db]
+
+TASK [mariadb : Appliquer les handlers en attente] *****************************
+
+TASK [mariadb : Créer la base de données applicative] **************************
+ok: [staging-db]
+
+TASK [mariadb : Créer l'utilisateur applicatif pour chaque serveur web] ********
+ok: [staging-db] => (item=None)
+ok: [staging-db] => (item=None)
+ok: [staging-db]
+
+TASK [mariadb : Vérifier que MariaDB écoute sur son port] **********************
+ok: [staging-db]
+
+PLAY [Serveurs web] ************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [staging-web-1]
+ok: [staging-web-2]
+
+TASK [nginx : Installer Nginx] *************************************************
+ok: [staging-web-1]
+ok: [staging-web-2]
+
+TASK [nginx : Supprimer le site par défaut] ************************************
+ok: [staging-web-2]
+ok: [staging-web-1]
+
+TASK [nginx : Créer le dossier racine du site] *********************************
+ok: [staging-web-1]
+ok: [staging-web-2]
+
+TASK [nginx : Déployer la configuration du site Orion] *************************
+ok: [staging-web-1]
+ok: [staging-web-2]
+
+TASK [nginx : Activer le site Orion] *******************************************
+ok: [staging-web-2]
+ok: [staging-web-1]
+
+TASK [nginx : Démarrer et activer Nginx] ***************************************
+ok: [staging-web-1]
+ok: [staging-web-2]
+
+TASK [nginx : Vérifier que Nginx écoute sur son port] **************************
+ok: [staging-web-1]
+ok: [staging-web-2]
+
+TASK [php : Installer PHP-FPM, la CLI et l'extension MySQL] ********************
+ok: [staging-web-1]
+ok: [staging-web-2]
+
+TASK [php : Déployer la configuration PHP d'Orion] *****************************
+ok: [staging-web-1]
+ok: [staging-web-2]
+
+TASK [php : Démarrer et activer PHP-FPM] ***************************************
+ok: [staging-web-1]
+ok: [staging-web-2]
+
+TASK [php : Vérifier que le socket PHP-FPM existe] *****************************
+ok: [staging-web-1]
+ok: [staging-web-2]
+
+TASK [app : Créer le dossier de configuration de l'application] ****************
+ok: [staging-web-1]
+ok: [staging-web-2]
+
+TASK [app : Déployer la configuration de l'application] ************************
+ok: [staging-web-1]
+ok: [staging-web-2]
+
+TASK [app : Déployer la page d'accueil] ****************************************
+ok: [staging-web-1]
+ok: [staging-web-2]
+
+TASK [app : Déployer la page de santé] *****************************************
+ok: [staging-web-1]
+ok: [staging-web-2]
+
+TASK [app : Vérifier la page de santé] *****************************************
+ok: [staging-web-1]
+ok: [staging-web-2]
+
+TASK [app : Vérifier la page d'accueil et la connexion à la base] **************
+ok: [staging-web-2]
+ok: [staging-web-1]
+
+TASK [app : Contrôler le contenu des pages] ************************************
+ok: [staging-web-1] => {
+    "changed": false,
+    "msg": "Application et base de données opérationnelles"
+}
+ok: [staging-web-2] => {
+    "changed": false,
+    "msg": "Application et base de données opérationnelles"
+}
+
+PLAY [Load balancer] ***********************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [staging-lb]
+
+TASK [haproxy : Installer HAProxy] *********************************************
+ok: [staging-lb]
+
+TASK [haproxy : Déployer la configuration de HAProxy] **************************
+ok: [staging-lb]
+
+TASK [haproxy : Démarrer et activer HAProxy] ***********************************
+ok: [staging-lb]
+
+TASK [haproxy : Appliquer les changements en attente] **************************
+
+TASK [haproxy : Vérifier que HAProxy écoute sur son port] **********************
+ok: [staging-lb]
+
+TASK [haproxy : Envoyer plusieurs requêtes à travers le load balancer] *********
+ok: [staging-lb] => (item=0)
+ok: [staging-lb] => (item=1)
+ok: [staging-lb] => (item=2)
+ok: [staging-lb] => (item=3)
+ok: [staging-lb] => (item=4)
+ok: [staging-lb] => (item=5)
+
+TASK [haproxy : Contrôler que tous les serveurs web répondent] *****************
+ok: [staging-lb] => {
+    "changed": false,
+    "msg": "Les requêtes sont réparties entre tous les serveurs web"
+}
+
+PLAY RECAP *********************************************************************
+staging-db                 : ok=14   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+staging-lb                 : ok=14   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+staging-web-1              : ok=26   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+staging-web-2              : ok=26   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

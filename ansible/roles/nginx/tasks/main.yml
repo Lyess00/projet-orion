@@ -44,3 +44,4 @@
   ansible.builtin.wait_for:
     port: "{{ nginx_port }}"
     timeout: 30
+  retries: 3

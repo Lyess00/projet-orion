@@ -25,3 +25,10 @@
     
     - role: app
       tags: app
+
+- name: Load balancer
+  hosts: lb
+  become: true
+  roles:
+    - role: haproxy
+      tags: haproxy
