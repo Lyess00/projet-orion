@@ -19,6 +19,9 @@
   roles:
     - role: nginx
       tags: nginx
-      
+
     - role: php
       tags: php
+    
+    - role: app
+      tags: app

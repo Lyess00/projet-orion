@@ -1,2 +1,9 @@
 ---
-# defaults file for app
+app_root: "{{ web_root }}"
+app_config_path: /etc/orion/config.php
+app_config_dir: "{{ app_config_path | dirname }}"
+app_db_host: "{{ hostvars[groups['db'][0]].ansible_host }}"
+app_db_name: "{{ db_name }}"
+app_db_user: "{{ db_user }}"
+app_db_password: "{{ db_password }}"
+app_env: "{{ env_name }}"

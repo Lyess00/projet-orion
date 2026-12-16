@@ -1,2 +1,59 @@
 ---
-# tasks file for app
+- name: Créer le dossier de configuration de l'application
+  ansible.builtin.file:
+    path: "{{ app_config_dir }}"
+    state: directory
+    owner: root
+    group: www-data
+    mode: "0750"
+
+- name: Déployer la configuration de l'application
+  ansible.builtin.template:
+    src: config.php.j2
+    dest: "{{ app_config_path }}"
+    owner: root
+    group: www-data
+    mode: "0640"
+  no_log: true
+
+- name: Déployer la page d'accueil
+  ansible.builtin.template:
+    src: index.php.j2
+    dest: "{{ app_root }}/index.php"
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Déployer la page de santé
+  ansible.builtin.copy:
+    src: health.php
+    dest: "{{ app_root }}/health.php"
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Vérifier la page de santé
+  ansible.builtin.uri:
+    url: http://localhost/health.php
+    return_content: true
+  register: app_health
+  retries: 5
+  delay: 2
+  until: app_health.status == 200
+
+- name: Vérifier la page d'accueil et la connexion à la base
+  ansible.builtin.uri:
+    url: http://localhost/
+    return_content: true
+  register: app_home
+  retries: 5
+  delay: 2
+  until: app_home.status == 200
+
+- name: Contrôler le contenu des pages
+  ansible.builtin.assert:
+    that:
+      - "'OK' in app_health.content"
+      - "'connectée' in app_home.content"
+    fail_msg: "L'application ne répond pas comme prévu ou la base est injoignable"
+    success_msg: "Application et base de données opérationnelles"

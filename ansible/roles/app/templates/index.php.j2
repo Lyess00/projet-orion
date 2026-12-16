@@ -1,0 +1,30 @@
+<?php
+$config = require '{{ app_config_path }}';
+$db_status = 'connectée';
+$db_version = '';
+try {
+    $pdo = new PDO(
+        'mysql:host=' . $config['db_host'] . ';dbname=' . $config['db_name'] . ';charset=utf8mb4',
+        $config['db_user'],
+        $config['db_pass'],
+        [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_TIMEOUT => 3]
+    );
+    $db_version = $pdo->query('SELECT VERSION()')->fetchColumn();
+} catch (PDOException $e) {
+    http_response_code(500);
+    $db_status = 'indisponible';
+}
+?>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>OrionLogistics</title>
+</head>
+<body>
+  <h1>OrionLogistics</h1>
+  <p>Serveur : <?= htmlspecialchars(gethostname()) ?></p>
+  <p>Environnement : <?= htmlspecialchars($config['env']) ?></p>
+  <p>Base de données : <?= htmlspecialchars($db_status) ?> <?= htmlspecialchars($db_version) ?></p>
+</body>
+</html>
