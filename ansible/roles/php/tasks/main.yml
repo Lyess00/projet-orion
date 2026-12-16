@@ -1,2 +1,25 @@
 ---
-# tasks file for php
+- name: Installer PHP-FPM, la CLI et l'extension MySQL
+  ansible.builtin.apt:
+    name: "{{ php_packages }}"
+    state: present
+
+- name: Déployer la configuration PHP d'Orion
+  ansible.builtin.template:
+    src: php-orion.ini.j2
+    dest: "/etc/php/{{ php_version }}/fpm/conf.d/99-orion.ini"
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Recharger PHP-FPM
+
+- name: Démarrer et activer PHP-FPM
+  ansible.builtin.service:
+    name: "{{ php_service }}"
+    state: started
+    enabled: true
+
+- name: Vérifier que le socket PHP-FPM existe
+  ansible.builtin.wait_for:
+    path: "{{ php_socket }}"
+    timeout: 30

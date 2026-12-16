@@ -1,7 +1,0 @@
----
-env_name: staging
-db_name: orion
-db_user: orion
-db_password: "{{ vault_db_password }}"
-web_root: /var/www/orion
-php_version: "8.3"

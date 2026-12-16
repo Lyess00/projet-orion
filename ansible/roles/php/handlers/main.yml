@@ -1,2 +1,5 @@
 ---
-# handlers file for php
+- name: Recharger PHP-FPM
+  ansible.builtin.service:
+    name: "{{ php_service }}"
+    state: reloaded

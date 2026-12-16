@@ -1,2 +1,10 @@
 ---
-# defaults file for php
+php_packages:
+  - "php{{ php_version }}-fpm"
+  - "php{{ php_version }}-cli"
+  - "php{{ php_version }}-mysql"
+php_service: "php{{ php_version }}-fpm"
+php_socket: "/run/php/php{{ php_version }}-fpm.sock"
+php_memory_limit: 128M
+php_expose: "Off"
+php_timezone: Europe/Paris
